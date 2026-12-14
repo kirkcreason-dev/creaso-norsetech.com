@@ -282,6 +282,18 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
 .btn-off:hover{transform:none}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
 .nav-links a[aria-current]{color:var(--text)}
+/* ---------- nav clients dropdown ---------- */
+.nav-dd{position:relative}
+.nav-dd .dd-top span{font-size:.7em;margin-left:2px}
+.dd-menu{position:absolute;top:100%;left:-18px;min-width:150px;padding:16px 0 10px;display:none;flex-direction:column}
+.dd-menu::before{content:"";position:absolute;inset:8px 0 0;background:rgba(5,7,11,.97);border:1px solid var(--line);border-top:2px solid var(--frost)}
+.dd-menu a{position:relative;padding:10px 18px}
+.nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:flex}
+@media(max-width:900px){
+  .dd-menu{position:static;display:flex;padding:12px 0 0 16px;gap:14px;min-width:0}
+  .dd-menu::before{display:none}
+  .dd-menu a{padding:0;border-left:2px solid var(--frost);padding-left:12px}
+}
 </style>
 </head>
 <body>
@@ -293,7 +305,13 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
     <div class="nav-links">
       <a href="/#console">Console Game</a>
       <a href="/#services">Services</a>
-      <a href="/#work">Our Work</a>
+      <div class="nav-dd">
+        <a href="/clients" class="dd-top">Clients <span aria-hidden="true">▾</span></a>
+        <div class="dd-menu">
+          <a href="/clients#jcw">JCW</a>
+          <a href="/clients#icp">ICP</a>
+        </div>
+      </div>
       <a href="/#team">Team</a>
       <a href="/about" aria-current="page">About</a>
       <a href="/#contact" class="nav-cta">Start a Project</a>

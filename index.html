@@ -160,8 +160,30 @@ nav.solid{background:rgba(5,7,11,.86);backdrop-filter:blur(14px);border-color:va
 @media(max-width:900px){.schools{padding:40px 24px;margin-top:64px}.schools-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
 
+/* ---------- nav clients dropdown ---------- */
+.nav-dd{position:relative}
+.nav-dd .dd-top span{font-size:.7em;margin-left:2px}
+.dd-menu{position:absolute;top:100%;left:-18px;min-width:150px;padding:16px 0 10px;display:none;flex-direction:column}
+.dd-menu::before{content:"";position:absolute;inset:8px 0 0;background:rgba(5,7,11,.97);border:1px solid var(--line);border-top:2px solid var(--frost)}
+.dd-menu a{position:relative;padding:10px 18px}
+.nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:flex}
+@media(max-width:900px){
+  .dd-menu{position:static;display:flex;padding:12px 0 0 16px;gap:14px;min-width:0}
+  .dd-menu::before{display:none}
+  .dd-menu a{padding:0;border-left:2px solid var(--frost);padding-left:12px}
+}
+/* ---------- client tabs ---------- */
+.client-tabs{display:flex;flex-wrap:wrap;gap:12px;margin:60px 0 10px}
+.client-tab{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);background:rgba(17,22,31,.8);border:0;padding:16px 30px;cursor:pointer;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:inset 0 0 0 1px var(--line);transition:color .2s,background .2s}
+.client-tab small{display:block;font-size:.66rem;letter-spacing:.2em;opacity:.75;margin-top:4px;font-weight:600}
+.client-tab:hover{color:var(--text)}
+.client-tab[aria-selected="true"]{color:#1d0b00;background:linear-gradient(100deg,var(--blaze),var(--ember))}
+.client-panel[hidden]{display:none}
+.client-panel .card-label{margin-top:40px}
+@media(max-width:600px){.client-tab{flex:1;padding:14px 16px;font-size:.95rem}.client-tab small{font-size:.56rem;letter-spacing:.12em}}
+.client-anchor{display:block;position:relative;top:-90px;visibility:hidden}
 /* ---------- work ---------- */
-#work{background:radial-gradient(ellipse 70% 50% at 100% 0,rgba(255,90,31,.10),transparent 60%),var(--void);overflow:hidden}
+#clients{background:radial-gradient(ellipse 70% 50% at 100% 0,rgba(255,90,31,.10),transparent 60%),var(--void);overflow:hidden}
 .card-label{display:flex;align-items:center;gap:16px;margin:70px 0 26px;font-family:var(--poster);font-size:clamp(1.8rem,3.4vw,2.6rem);text-transform:uppercase;letter-spacing:.02em}
 .card-label::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
 .card-label small{font-family:var(--display);font-size:.78rem;letter-spacing:.24em;color:var(--ember);padding:6px 12px;border:1px solid rgba(255,180,84,.4)}
@@ -303,7 +325,13 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
     <div class="nav-links">
       <a href="#console">Console Game</a>
       <a href="#services">Services</a>
-      <a href="#work">Our Work</a>
+      <div class="nav-dd">
+        <a href="/clients" class="dd-top">Clients <span aria-hidden="true">▾</span></a>
+        <div class="dd-menu">
+          <a href="/clients#jcw">JCW</a>
+          <a href="/clients#icp">ICP</a>
+        </div>
+      </div>
       <a href="#team">Team</a>
       <a href="/about">About</a>
       <a href="#contact" class="nav-cta">Start a Project</a>
@@ -322,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
         <p class="lede">Creaso-Norse Technologies builds custom software, websites, apps and games — from full digital platforms for wrestling and entertainment brands to the systems that run your business. Real Solutions. Real Results.</p>
         <div class="hero-ctas">
           <a href="#contact" class="btn btn-hot">Start a Project</a>
-          <a href="#work" class="btn btn-ghost">See Our Work</a>
+          <a href="/clients" class="btn btn-ghost">See Our Clients</a>
         </div>
       </div>
       <div class="emblem" aria-hidden="true"><img src="logo.png" alt="" onerror="this.style.display='none'"></div>
@@ -432,66 +460,6 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
   </div>
 </section>
 
-<section id="work">
-  <div class="ghost-word" aria-hidden="true">Our Work</div>
-  <div class="wrap">
-    <div class="kicker reveal">Our Work</div>
-    <h2 class="headline reveal">Proof,<br><em>not promises.</em></h2>
-    <p class="lede reveal">Wrestling promotions and record labels — live right now, built end-to-end by Creaso-Norse.</p>
-
-    <h3 class="card-label reveal">Wrestling &amp; entertainment <small>Main event</small></h3>
-    <div class="main-event">
-      <div class="mcard reveal" data-big="JCW">
-        <span class="badge badge-live">Live · Website</span>
-        <h3>jcwlunacy.net</h3>
-        <div class="client">For Juggalo Championship Wrestling</div>
-        <p>The official home of JCW Lunacy — episodes, roster, live events, a fan locker, and a browser-based fighting game, built end-to-end.</p>
-        <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Visit jcwlunacy.net →</a></div>
-      </div>
-      <div class="mcard reveal" data-big="App">
-        <span class="badge badge-live">Live · iOS + Android</span>
-        <h3>JCW Lunacy</h3>
-        <div class="client">For Juggalo Championship Wrestling</div>
-        <p>Juggalo Championship Wrestling in your pocket — episodes, roster, live events and the Lunacy Unlocked game.</p>
-        <div class="links"><a href="https://apps.apple.com/us/app/jcwlunacy/id6802364689" target="_blank" rel="noopener">App Store →</a><a href="https://play.google.com/store/apps/details?id=com.creasocamps.jcwlunacy" target="_blank" rel="noopener">Google Play →</a></div>
-      </div>
-      <div class="mcard reveal" data-big="Live">
-        <span class="badge badge-live">Live · iOS + Android</span>
-        <h3>Psychopathic</h3>
-        <div class="client">For Psychopathic Records · Official App</div>
-        <p>The official Psychopathic Records app — news, tour dates, Hatchet Gear, music, the Gathering of the Juggalos and the live Family Chat, straight from the source.</p>
-        <div class="links"><a href="https://apps.apple.com/us/app/psychopathic/id6798444444" target="_blank" rel="noopener">App Store →</a><a href="https://play.google.com/store/apps/details?id=com.creasocamps.psychopathicapp" target="_blank" rel="noopener">Google Play →</a></div>
-      </div>
-      <div class="mcard reveal" data-big="Echo">
-        <span class="badge badge-live">Live · Website</span>
-        <h3>intotheechoside.com</h3>
-        <div class="client">For Psychopathic Records · Dark Carnival Games</div>
-        <p>Official home of Into the Echoside — the legendary deckbuilding game's re-release and its new mobile edition, coming to the App Store and Google Play.</p>
-        <div class="links"><a href="https://www.intotheechoside.com" target="_blank" rel="noopener">Visit intotheechoside.com →</a></div>
-      </div>
-      <div class="mcard reveal" data-big="BMR">
-        <span class="badge badge-live">Live · Web Game</span>
-        <h3>Big Money Rustlas</h3>
-        <div class="client">Browser game · JCW Lunacy</div>
-        <p>A browser game based on the cult classic — playing now on jcwlunacy.net for Lunatics Only members, and in the JCW Lunacy app.</p>
-        <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Play on jcwlunacy.net →</a></div>
-      </div>
-    </div>
-
-    <div class="forge reveal">
-      <span class="badge badge-dev">Coming Soon</span>
-      <h3>On the forge right now</h3>
-      <p class="cs-flash">⚡ The official Psychopathic Records app is out now on the App Store and Google Play — <a href="/about">every app and site, one tap →</a></p>
-      <div class="cs-grid">
-        <div class="cs-item"><b>Into the Echoside</b><span>The official Psychopathic Records deckbuilding game goes digital — iOS &amp; Android</span></div>
-        <div class="cs-item"><b>Shangri-La</b><span>In development with Psychopathic Records</span></div>
-        <div class="cs-item"><b>And More</b><span>New projects announced as they drop</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 <section id="team">
   <div class="ghost-word" aria-hidden="true">The Team</div>
   <div class="wrap">
@@ -582,6 +550,8 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+// old #work / #jcw / #icp links now live on the Clients page
+(function(){const h=location.hash.slice(1);if(h==='work'||h==='clients')location.replace('/clients');else if(h==='jcw'||h==='icp')location.replace('/clients#'+h);})();
 // spotlight follows the cursor on main-event cards
 document.querySelectorAll('.mcard').forEach(c=>c.addEventListener('pointermove',e=>{
   const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
