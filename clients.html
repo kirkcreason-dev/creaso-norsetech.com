@@ -341,11 +341,11 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
           <a href="/clients#jcw-2027" class="dd-proj">JCW Lunacy 2027</a>
           <a href="/clients#jcw-site" class="dd-proj">jcwlunacy.net</a>
           <a href="/clients#jcw-app" class="dd-proj">JCW Lunacy app</a>
-          <a href="/clients#jcw-bmr" class="dd-proj">Big Money Rustlas</a>
           <a href="/clients#icp" class="dd-client">ICP</a>
           <a href="/clients#icp-intern" class="dd-proj">Code name: The Intern</a>
           <a href="/clients#icp-app" class="dd-proj">Psychopathic app</a>
           <a href="/clients#icp-echoside" class="dd-proj">intotheechoside.com</a>
+          <a href="/clients#icp-bmr" class="dd-proj">Big Money Rustlas</a>
           <a href="/clients#icp-forge" class="dd-proj">Shangri-La &amp; more</a>
         </div>
       </div>
@@ -412,13 +412,6 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
         <p>Juggalo Championship Wrestling in your pocket — episodes, roster, live events and the Lunacy Unlocked game.</p>
         <div class="links"><a href="https://apps.apple.com/us/app/jcwlunacy/id6802364689" target="_blank" rel="noopener">App Store →</a><a href="https://play.google.com/store/apps/details?id=com.creasocamps.jcwlunacy" target="_blank" rel="noopener">Google Play →</a></div>
       </div>
-      <div class="mcard reveal" id="jcw-bmr" data-big="BMR">
-        <span class="badge badge-live">Live · Web Game</span>
-        <h3>Big Money Rustlas</h3>
-        <div class="client">Browser game · JCW Lunacy</div>
-        <p>A browser game based on the cult classic — playing now on jcwlunacy.net for Lunatics Only members, and in the JCW Lunacy app.</p>
-        <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Play on jcwlunacy.net →</a></div>
-      </div>
       </div>
     </div>
 
@@ -466,6 +459,13 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
         <p>Official home of Into the Echoside — the legendary deckbuilding game's re-release and its new mobile edition, coming to the App Store and Google Play.</p>
         <div class="links"><a href="https://www.intotheechoside.com" target="_blank" rel="noopener">Visit intotheechoside.com →</a></div>
       </div>
+      <div class="mcard reveal" id="icp-bmr" data-big="BMR">
+        <span class="badge badge-live">Live · Web Game</span>
+        <h3>Big Money Rustlas</h3>
+        <div class="client">For Psychopathic Records · Browser game</div>
+        <p>A browser game based on the cult classic — playing now on jcwlunacy.net for Lunatics Only members, and in the JCW Lunacy app.</p>
+        <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Play on jcwlunacy.net →</a></div>
+      </div>
       </div>
       <div class="forge" id="icp-forge">
         <span class="badge badge-dev">Coming Soon</span>
@@ -510,7 +510,7 @@ function showClient(k){
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{const k=t.getAttribute('aria-controls').slice(6);showClient(k);history.replaceState(null,'','#'+k);}));
 function fromHash(){
-  const h=location.hash.slice(1);if(!h)return;
+  let h=location.hash.slice(1);if(!h)return;if(h==='jcw-bmr')h='icp-bmr';
   if(h==='jcw'||h==='icp'){showClient(h);scrollTo(0,0);return;}
   const el=document.getElementById(h),p=el&&el.closest('.client-panel');
   if(p){showClient(p.id.slice(6));requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));}
