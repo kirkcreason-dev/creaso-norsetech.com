@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
 /* ---------- nav clients dropdown ---------- */
 .nav-dd{position:relative}
 .nav-dd .dd-top span{font-size:.7em;margin-left:2px}
-.dd-menu{position:absolute;top:100%;left:-18px;min-width:150px;padding:16px 0 10px;display:none;flex-direction:column}
+.dd-menu{position:absolute;top:100%;left:-18px;min-width:220px;white-space:nowrap;padding:16px 0 10px;display:none;flex-direction:column}
 .dd-menu::before{content:"";position:absolute;inset:8px 0 0;background:rgba(5,7,11,.97);border:1px solid var(--line);border-top:2px solid var(--frost)}
 .dd-menu a{position:relative;padding:10px 18px}
 .nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:flex}
@@ -294,6 +294,9 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
   .dd-menu::before{display:none}
   .dd-menu a{padding:0;border-left:2px solid var(--frost);padding-left:12px}
 }
+.dd-menu .dd-client{font-family:var(--display);font-weight:700;color:var(--ember);letter-spacing:.18em;font-size:.72rem;padding:12px 18px 4px}
+.dd-menu .dd-proj{padding:7px 18px 7px 30px;font-size:.72rem;opacity:.85}
+@media(max-width:900px){.dd-menu .dd-client{padding:4px 0 0 12px}.dd-menu .dd-proj{padding:0 0 0 24px;border-left:0}}
 </style>
 </head>
 <body>
@@ -303,19 +306,20 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
     <a href="/" class="logo"><img class="logo-img" src="logo.png" alt="Creaso-Norse Technologies logo" onerror="this.style.display='none'"><span>CREASO<b>·</b>NORSE</span></a>
     <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <div class="nav-links">
-      <div class="nav-dd">
-        <a href="/games" class="dd-top">Games <span aria-hidden="true">▾</span></a>
-        <div class="dd-menu">
-          <a href="/games#intern">The Intern</a>
-          <a href="/games#jcw2027">JCW Lunacy 2027</a>
-        </div>
-      </div>
       <a href="/#services">Services</a>
       <div class="nav-dd">
         <a href="/clients" class="dd-top">Clients <span aria-hidden="true">▾</span></a>
         <div class="dd-menu">
-          <a href="/clients#jcw">JCW</a>
-          <a href="/clients#icp">ICP</a>
+          <a href="/clients#jcw" class="dd-client">JCW</a>
+          <a href="/clients#jcw-2027" class="dd-proj">JCW Lunacy 2027</a>
+          <a href="/clients#jcw-site" class="dd-proj">jcwlunacy.net</a>
+          <a href="/clients#jcw-app" class="dd-proj">JCW Lunacy app</a>
+          <a href="/clients#jcw-bmr" class="dd-proj">Big Money Rustlas</a>
+          <a href="/clients#icp" class="dd-client">ICP</a>
+          <a href="/clients#icp-intern" class="dd-proj">Code name: The Intern</a>
+          <a href="/clients#icp-app" class="dd-proj">Psychopathic app</a>
+          <a href="/clients#icp-echoside" class="dd-proj">intotheechoside.com</a>
+          <a href="/clients#icp-forge" class="dd-proj">Shangri-La &amp; more</a>
         </div>
       </div>
       <a href="/#team">Team</a>

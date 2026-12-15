@@ -163,7 +163,7 @@ nav.solid{background:rgba(5,7,11,.86);backdrop-filter:blur(14px);border-color:va
 /* ---------- nav clients dropdown ---------- */
 .nav-dd{position:relative}
 .nav-dd .dd-top span{font-size:.7em;margin-left:2px}
-.dd-menu{position:absolute;top:100%;left:-18px;min-width:150px;padding:16px 0 10px;display:none;flex-direction:column}
+.dd-menu{position:absolute;top:100%;left:-18px;min-width:220px;white-space:nowrap;padding:16px 0 10px;display:none;flex-direction:column}
 .dd-menu::before{content:"";position:absolute;inset:8px 0 0;background:rgba(5,7,11,.97);border:1px solid var(--line);border-top:2px solid var(--frost)}
 .dd-menu a{position:relative;padding:10px 18px}
 .nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{display:flex}
@@ -183,6 +183,14 @@ nav.solid{background:rgba(5,7,11,.86);backdrop-filter:blur(14px);border-color:va
 @media(max-width:600px){.client-tab{flex:1;padding:14px 16px;font-size:.95rem}.client-tab small{font-size:.56rem;letter-spacing:.12em}}
 .clients-page{padding-top:150px;min-height:100vh}
 .nav-links a[aria-current]{color:var(--text)}
+.proj-label{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ember);margin:46px 0 18px;scroll-margin-top:100px}
+.mcard,.forge{scroll-margin-top:100px}
+.console.client-console{position:relative;padding:50px 44px;clip-path:var(--cut);overflow:hidden}
+.client-console .console-title{font-size:clamp(2.8rem,6.5vw,6rem)}
+@media(max-width:600px){.console.client-console{padding:34px 20px}}
+.dd-menu .dd-client{font-family:var(--display);font-weight:700;color:var(--ember);letter-spacing:.18em;font-size:.72rem;padding:12px 18px 4px}
+.dd-menu .dd-proj{padding:7px 18px 7px 30px;font-size:.72rem;opacity:.85}
+@media(max-width:900px){.dd-menu .dd-client{padding:4px 0 0 12px}.dd-menu .dd-proj{padding:0 0 0 24px;border-left:0}}
 .client-anchor{display:block;position:relative;top:-90px;visibility:hidden}
 /* ---------- work ---------- */
 #clients{background:radial-gradient(ellipse 70% 50% at 100% 0,rgba(255,90,31,.10),transparent 60%),var(--void);overflow:hidden}
@@ -325,19 +333,20 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
     <a href="/" class="logo"><img class="logo-img" src="logo.png" alt="Creaso-Norse Technologies logo" onerror="this.style.display='none'"><span>CREASO<b>·</b>NORSE</span></a>
     <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <div class="nav-links">
-      <div class="nav-dd">
-        <a href="/games" class="dd-top">Games <span aria-hidden="true">▾</span></a>
-        <div class="dd-menu">
-          <a href="/games#intern">The Intern</a>
-          <a href="/games#jcw2027">JCW Lunacy 2027</a>
-        </div>
-      </div>
       <a href="/#services">Services</a>
       <div class="nav-dd">
         <a href="/clients" class="dd-top" aria-current="page">Clients <span aria-hidden="true">▾</span></a>
         <div class="dd-menu">
-          <a href="/clients#jcw">JCW</a>
-          <a href="/clients#icp">ICP</a>
+          <a href="/clients#jcw" class="dd-client">JCW</a>
+          <a href="/clients#jcw-2027" class="dd-proj">JCW Lunacy 2027</a>
+          <a href="/clients#jcw-site" class="dd-proj">jcwlunacy.net</a>
+          <a href="/clients#jcw-app" class="dd-proj">JCW Lunacy app</a>
+          <a href="/clients#jcw-bmr" class="dd-proj">Big Money Rustlas</a>
+          <a href="/clients#icp" class="dd-client">ICP</a>
+          <a href="/clients#icp-intern" class="dd-proj">Code name: The Intern</a>
+          <a href="/clients#icp-app" class="dd-proj">Psychopathic app</a>
+          <a href="/clients#icp-echoside" class="dd-proj">intotheechoside.com</a>
+          <a href="/clients#icp-forge" class="dd-proj">Shangri-La &amp; more</a>
         </div>
       </div>
       <a href="/#team">Team</a>
@@ -361,64 +370,104 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
 
     <div class="client-panel" id="panel-jcw" role="tabpanel" aria-labelledby="tab-jcw">
       <h3 class="card-label">Juggalo Championship Wrestling <small>JCW</small></h3>
+      <h4 class="proj-label" id="jcw-2027">Console game · In development</h4>
+      <div class="console client-console">
+      <div>
+      <div class="console-top">
+        <div class="kicker">JCW Lunacy 2027 · Console Game</div>
+        <div class="platforms"><span class="platform">Xbox</span><span class="platform">In development</span></div>
+      </div>
+      <div class="console-grid">
+        <div class="console-art jcw reveal">
+          <img src="jcw-xbox-keyart.jpg" alt="JCW Lunacy 2027 for Xbox" onerror="this.parentNode.classList.add('empty')">
+          <div class="console-art-fallback">COMING 2027<small>JCW Lunacy 2027 &nbsp;·&nbsp; Xbox</small></div>
+        </div>
+        <div class="reveal">
+          <h2 class="console-title">JCW Lunacy 2027.<br><em>Coming in 2027.</em></h2>
+          <div class="console-sub">Juggalo Championship Wrestling · Built by Creaso-Norse</div>
+          <p class="console-lede">JCW Lunacy 2027 brings Juggalo Championship Wrestling to Xbox — in development now and coming in 2027. Details are under wraps for now — the Lunatics will be the first to know.</p>
+          <ul class="console-feats">
+            <li><b>JCW Lunacy 2027</b><span>Juggalo Championship Wrestling, on console.</span></li>
+            <li><b>Xbox · 2027</b><span>In development for Xbox, coming in 2027.</span></li>
+          </ul>
+          <div class="console-cta"><a class="btn btn-primary" href="https://jcwlunacy.net" target="_blank" rel="noopener">Follow on jcwlunacy.net</a></div>
+          <p class="console-status"><b>Status:</b> In development &nbsp;·&nbsp; <b>Release:</b> 2027</p>
+        </div>
+      </div>
+    </div>
+      </div>
+      <h4 class="proj-label">Live projects</h4>
       <div class="main-event">
-      <div class="mcard reveal" data-big="JCW">
+      <div class="mcard reveal" id="jcw-site" data-big="JCW">
         <span class="badge badge-live">Live · Website</span>
         <h3>jcwlunacy.net</h3>
         <div class="client">For Juggalo Championship Wrestling</div>
         <p>The official home of JCW Lunacy — episodes, roster, live events, a fan locker, and a browser-based fighting game, built end-to-end.</p>
         <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Visit jcwlunacy.net →</a></div>
       </div>
-      <div class="mcard reveal" data-big="App">
+      <div class="mcard reveal" id="jcw-app" data-big="App">
         <span class="badge badge-live">Live · iOS + Android</span>
         <h3>JCW Lunacy</h3>
         <div class="client">For Juggalo Championship Wrestling</div>
         <p>Juggalo Championship Wrestling in your pocket — episodes, roster, live events and the Lunacy Unlocked game.</p>
         <div class="links"><a href="https://apps.apple.com/us/app/jcwlunacy/id6802364689" target="_blank" rel="noopener">App Store →</a><a href="https://play.google.com/store/apps/details?id=com.creasocamps.jcwlunacy" target="_blank" rel="noopener">Google Play →</a></div>
       </div>
-      <div class="mcard reveal" data-big="BMR">
+      <div class="mcard reveal" id="jcw-bmr" data-big="BMR">
         <span class="badge badge-live">Live · Web Game</span>
         <h3>Big Money Rustlas</h3>
         <div class="client">Browser game · JCW Lunacy</div>
         <p>A browser game based on the cult classic — playing now on jcwlunacy.net for Lunatics Only members, and in the JCW Lunacy app.</p>
         <div class="links"><a href="https://jcwlunacy.net" target="_blank" rel="noopener">Play on jcwlunacy.net →</a></div>
       </div>
-      <div class="mcard reveal" data-big="2027">
-        <span class="badge badge-dev">In Development · Xbox · 2027</span>
-        <h3>JCW Lunacy 2027</h3>
-        <div class="client">For Juggalo Championship Wrestling · Console</div>
-        <p>Juggalo Championship Wrestling comes to Xbox — the official JCW Lunacy console game, in development now and coming in 2027.</p>
-        <div class="links"><a href="/games#jcw2027">See the game →</a></div>
-      </div>
       </div>
     </div>
 
     <div class="client-panel" id="panel-icp" role="tabpanel" aria-labelledby="tab-icp" hidden>
       <h3 class="card-label">Insane Clown Posse · Psychopathic Records <small>ICP</small></h3>
+      <h4 class="proj-label" id="icp-intern">Console game · In development</h4>
+      <div class="console client-console">
+      <div class="console-top">
+      <div class="kicker">Psychopathic Records · Console Game · Code name: The Intern</div>
+      <div class="platforms"><span class="platform">Xbox Series X|S</span><span class="platform">PlayStation 5</span></div>
+    </div>
+    <div class="console-grid">
+      <div class="reveal">
+        <h2 class="console-title">Code name:<br><em>The Intern.</em></h2>
+        <div class="console-sub">Open world · 4K · A Psychopathic Records game · Built by Creaso-Norse</div>
+        <p class="console-lede">Code name: The Intern — a full open-world Psychopathic Records game, built for Xbox Series X|S and PlayStation 5 in 4K. Details are under wraps for now — the Family will be the first to know.</p>
+        <ul class="console-feats">
+          <li><b>Open World</b><span>A fully open world to explore, your way.</span></li>
+          <li><b>4K</b><span>Built for current-gen consoles, in 4K.</span></li>
+          <li><b>Xbox Series X|S &amp; PS5</b><span>Coming to both.</span></li>
+          <li><b>Coming Soon</b><span>Title, trailer and release window on the way.</span></li>
+        </ul>
+        <div class="console-cta"><a class="btn btn-hot" href="/about">Get Updates in the Psychopathic App</a></div>
+        <p class="console-status"><b>Status:</b> In development &nbsp;·&nbsp; <b>Release:</b> TBA</p>
+      </div>
+      <div class="console-art reveal">
+        <img src="console-keyart.jpg" alt="Code name: The Intern — Psychopathic Records console game" onerror="this.parentNode.classList.add('empty')">
+        <div class="console-art-fallback">COMING SOON<small>Xbox Series X|S &nbsp;·&nbsp; PlayStation 5 &nbsp;·&nbsp; 4K</small></div>
+      </div>
+    </div>
+      </div>
+      <h4 class="proj-label">Live projects</h4>
       <div class="main-event">
-      <div class="mcard reveal" data-big="Live">
+      <div class="mcard reveal" id="icp-app" data-big="Live">
         <span class="badge badge-live">Live · iOS + Android</span>
         <h3>Psychopathic</h3>
         <div class="client">For Psychopathic Records · Official App</div>
         <p>The official Psychopathic Records app — news, tour dates, Hatchet Gear, music, the Gathering of the Juggalos and the live Family Chat, straight from the source.</p>
         <div class="links"><a href="https://apps.apple.com/us/app/psychopathic/id6798444444" target="_blank" rel="noopener">App Store →</a><a href="https://play.google.com/store/apps/details?id=com.creasocamps.psychopathicapp" target="_blank" rel="noopener">Google Play →</a></div>
       </div>
-      <div class="mcard reveal" data-big="Echo">
+      <div class="mcard reveal" id="icp-echoside" data-big="Echo">
         <span class="badge badge-live">Live · Website</span>
         <h3>intotheechoside.com</h3>
         <div class="client">For Psychopathic Records · Dark Carnival Games</div>
         <p>Official home of Into the Echoside — the legendary deckbuilding game's re-release and its new mobile edition, coming to the App Store and Google Play.</p>
         <div class="links"><a href="https://www.intotheechoside.com" target="_blank" rel="noopener">Visit intotheechoside.com →</a></div>
       </div>
-      <div class="mcard reveal" data-big="Intern">
-        <span class="badge badge-dev">In Development · Xbox + PS5 · 2027</span>
-        <h3>Code name: The Intern</h3>
-        <div class="client">For Psychopathic Records · Console</div>
-        <p>The Psychopathic open-world game for Xbox Series X|S and PlayStation 5 — in development now, coming in 2027.</p>
-        <div class="links"><a href="/games#intern">See the game →</a></div>
       </div>
-      </div>
-      <div class="forge">
+      <div class="forge" id="icp-forge">
         <span class="badge badge-dev">Coming Soon</span>
         <h3>On the forge right now</h3>
         <div class="cs-grid">
@@ -452,15 +501,20 @@ const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-// client tabs (JCW / ICP) — /clients#jcw or /clients#icp opens that tab
+// client tabs — /clients#jcw, /clients#icp, or a project like /clients#icp-intern
 const tabs=[...document.querySelectorAll('.client-tab')];
 function showClient(k){
-  const id='panel-'+k;if(!document.getElementById(id))return;
+  const id='panel-'+k;if(!document.getElementById(id))return false;
   tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
-  document.querySelectorAll('#'+id+' .reveal').forEach(el=>el.classList.add('in'));
+  document.querySelectorAll('#'+id+' .reveal').forEach(el=>el.classList.add('in'));return true;
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{const k=t.getAttribute('aria-controls').slice(6);showClient(k);history.replaceState(null,'','#'+k);}));
-function fromHash(){const h=location.hash.slice(1);if(h==='jcw'||h==='icp'){showClient(h);scrollTo(0,0);}}
+function fromHash(){
+  const h=location.hash.slice(1);if(!h)return;
+  if(h==='jcw'||h==='icp'){showClient(h);scrollTo(0,0);return;}
+  const el=document.getElementById(h),p=el&&el.closest('.client-panel');
+  if(p){showClient(p.id.slice(6));requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));}
+}
 window.addEventListener('hashchange',fromHash);fromHash();
 // spotlight follows the cursor on main-event cards
 document.querySelectorAll('.mcard').forEach(c=>c.addEventListener('pointermove',e=>{
