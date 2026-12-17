@@ -264,7 +264,8 @@ nav.solid{background:rgba(5,7,11,.86);backdrop-filter:blur(14px);border-color:va
 
 /* ---------- team ---------- */
 #team{background:var(--bg);overflow:hidden}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:64px}
+@media(max-width:1200px){.team-grid{grid-template-columns:1fr 1fr}}
 .fighter{position:relative;background:var(--panel);clip-path:var(--cut);overflow:hidden;transition:transform .3s}
 .fighter:hover{transform:translateY(-8px)}
 .fighter .photo{position:relative;aspect-ratio:560/515;overflow:hidden;background:#0b1220}
@@ -441,13 +442,6 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
         </div>
       </div>
       <div class="fighter reveal">
-        <div class="photo"><img src="andy.jpg" alt="Andy Montgomery" onerror="this.style.display='none'"><h3 class="nameplate">Andy Montgomery</h3></div>
-        <div class="body">
-          <div class="role">Developer · Support &amp; Operations</div>
-          <p>Andy is the crew's front line — development, support, testing, and operations. He's the one making sure every app works the way it should and every client and user gets taken care of. When something needs handling, Andy handles it.</p>
-        </div>
-      </div>
-      <div class="fighter reveal">
         <div class="photo"><div class="initials" aria-hidden="true">CM</div><img src="cameo.jpg" alt="Cameo Mathison" onerror="this.style.display='none'"><h3 class="nameplate">Cameo Mathison</h3></div>
         <div class="body">
           <div class="role">Developer</div>
@@ -470,6 +464,22 @@ footer{border-top:1px solid var(--line);padding:46px 0;background:var(--void)}
         <li>Linnea Andersson</li>
         <li>Astrid Nilsson</li>
         <li>Marcus Reed</li>
+        <li>Emil Nyström</li>
+        <li>Leif Lindqvist</li>
+        <li>Håkan Gustafsson</li>
+        <li>Anna Johansson</li>
+        <li>Maria Andersson</li>
+        <li>Ingrid Karlsson</li>
+        <li>Karin Nilsson</li>
+        <li>Astrid Eriksson</li>
+        <li>Rohan Mehta</li>
+        <li>Suresh Nair</li>
+        <li>Ankit Agarwal</li>
+        <li>Deepak Yadav</li>
+        <li>Ananya Das</li>
+        <li>Shreya Mishra</li>
+        <li>Nisha Mehta</li>
+        <li>Aditi Rao</li>
       </ul>
     </div>
   </div>
